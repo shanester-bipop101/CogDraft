@@ -1,0 +1,229 @@
+/* ============================================
+   WHERE DOES YOUR MIND END?
+   two modes: .classical and .embodied on <body>
+   ============================================ */
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #111;
+}
+
+/* ---------- CLASSICAL MODE ----------
+   rigid. monospace. graph paper. no mercy. */
+body.classical {
+  font-family: "Courier New", Courier, monospace;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(#e8e8e8 1px, transparent 1px),
+    linear-gradient(90deg, #e8e8e8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+body.classical * {
+  transition: none !important; /* computers don't ease. they snap. */
+}
+
+body.classical h1,
+body.classical h2,
+body.classical h3 {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+body.classical .col,
+body.classical .demo-box {
+  border: 2px solid #111;
+  background: #fff;
+  transform: none;
+}
+
+/* ---------- EMBODIED MODE ----------
+   paper. serif. things sit a little crooked,
+   the way real objects do. */
+body.embodied {
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: #f7f3e8;
+  background-image: none;
+}
+
+body.embodied * {
+  transition: all 0.45s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+body.embodied h1 { font-style: italic; text-transform: none; }
+
+body.embodied .col,
+body.embodied .demo-box {
+  border: 2px solid #4a4234;
+  background: #fffdf6;
+  box-shadow: 3px 4px 0 rgba(74, 66, 52, 0.25);
+}
+
+/* each box leans its own way, like taped-up paper */
+body.embodied #col-classical { transform: rotate(-0.7deg); }
+body.embodied #col-embodied  { transform: rotate(0.9deg); }
+body.embodied #demo-classical { transform: rotate(0.5deg); }
+body.embodied #demo-embodied  { transform: rotate(-0.8deg); }
+
+/* ---------- SHARED LAYOUT ---------- */
+header { text-align: center; padding: 10px 0; }
+
+h1 { font-size: 2rem; margin-bottom: 4px; }
+
+.subtitle { font-size: 0.85rem; margin-top: 0; }
+
+hr {
+  border: none;
+  border-top: 2px solid #111;
+  margin: 28px 0;
+}
+
+.columns,
+.demo-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.col, .demo-box {
+  flex: 1 1 300px;
+  padding: 16px;
+}
+
+.school { font-size: 0.8rem; opacity: 0.7; margin-top: -8px; }
+
+.diagram {
+  border: 1px dashed #111;
+  padding: 10px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.85rem;
+  overflow-x: auto;
+  background: rgba(255, 255, 128, 0.25); /* highlighter yellow */
+}
+
+/* ---------- THE SWITCH ---------- */
+.switch-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 0 8px;
+  flex-wrap: wrap;
+}
+
+.switch-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  opacity: 0.45;
+}
+
+body.classical #label-classical,
+body.embodied #label-embodied {
+  opacity: 1;
+  background: #ffff80;
+  padding: 2px 6px;
+}
+
+#the-switch {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+#the-switch:focus-visible .switch-track {
+  outline: 3px dotted #c00;
+  outline-offset: 3px;
+}
+
+.switch-track {
+  display: block;
+  width: 84px;
+  height: 38px;
+  border: 3px solid #111;
+  background: #ddd;
+  position: relative;
+  /* deliberately not rounded. it's a breaker switch, not an iPhone. */
+}
+
+.switch-knob {
+  display: block;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 34px;
+  height: 28px;
+  background: #c0392b;
+  border: 2px solid #111;
+}
+
+body.embodied .switch-knob {
+  left: 44px;
+  background: #2e7d32;
+}
+
+.switch-note {
+  font-size: 0.8rem;
+  text-align: center;
+  min-height: 2.4em;
+}
+
+/* ---------- DEMO ---------- */
+.hint { font-size: 0.8rem; opacity: 0.75; }
+
+.demo-box button {
+  font: inherit;
+  font-size: 1rem;
+  padding: 12px 22px;
+  border: 3px solid #111;
+  background: #eee;
+  cursor: pointer;
+  display: block;
+  margin: 12px 0;
+}
+
+#btn-classical { text-transform: uppercase; letter-spacing: 1px; }
+
+#btn-classical:disabled {
+  cursor: wait;
+  background: #ccc;
+  color: #666;
+}
+
+#btn-embodied.awake {
+  background: #2e7d32;
+  color: #fff;
+  border-color: #1b4d1e;
+  transform: scale(1.06) rotate(-1deg);
+}
+
+.status {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.85rem;
+  min-height: 3.5em;
+  border-top: 1px dashed #111;
+  padding-top: 8px;
+  white-space: pre-line;
+}
+
+.moral {
+  font-size: 0.9rem;
+  border-left: 4px solid #111;
+  padding-left: 12px;
+}
+
+footer {
+  font-size: 0.75rem;
+  text-align: center;
+  padding-bottom: 30px;
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.embodied * { transition: none !important; }
+  #btn-embodied.awake { transform: none; }
+}

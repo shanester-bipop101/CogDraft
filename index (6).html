@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIND vs. BODY+WORLD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="classical">
+
+  <!-- ===== THE SWITCH ===== -->
+  <header>
+    <h1>WHERE DOES YOUR MIND END?</h1>
+    <p class="subtitle">two theories of thinking. one ugly switch. based on Dawson's <i>Mind, Body, World</i> (2013)</p>
+
+    <div class="switch-panel">
+      <span class="switch-label" id="label-classical">MIND AS COMPUTER</span>
+      <button id="the-switch" aria-pressed="false" aria-label="Flip between classical and embodied mode">
+        <span class="switch-track">
+          <span class="switch-knob"></span>
+        </span>
+      </button>
+      <span class="switch-label" id="label-embodied">MIND AS BODY + WORLD</span>
+    </div>
+    <p class="switch-note" id="switch-note">// currently viewing: CLASSICAL MODE. everything on this page is rigid, gridded, and planned.</p>
+  </header>
+
+  <hr>
+
+  <!-- ===== THE TWO IDEAS ===== -->
+  <main>
+    <div class="columns">
+
+      <section class="col" id="col-classical">
+        <h2>IDEA 1: THE MIND IS A COMPUTER</h2>
+        <p class="school">[ classical cognitive science ]</p>
+        <p>Thinking = manipulating symbols according to rules, like software
+        running on the brain's hardware. The world is just input data.
+        Everything important happens inside your skull.</p>
+        <pre class="diagram">
+  SENSE --> THINK --> ACT
+            ^^^^^
+        (the important part)</pre>
+      </section>
+
+      <section class="col" id="col-embodied">
+        <h2>IDEA 2: THE MIND IS BODY + WORLD</h2>
+        <p class="school">[ embodied cognitive science ]</p>
+        <p>Thinking isn't trapped in your head. Your hands, your tools, your
+        notepad, the room you're in &mdash; they do part of the work. Why build a
+        model of the world? Just use the world.</p>
+        <pre class="diagram">
+  SENSE &lt;--&gt; ACT
+   (no middleman)</pre>
+      </section>
+
+    </div>
+
+    <hr>
+
+    <!-- ===== THE DEMO ===== -->
+    <section class="demo">
+      <h2>PROOF, IN TWO BUTTONS</h2>
+      <p>Both buttons say hello. They just... think differently about it.</p>
+
+      <div class="demo-grid">
+
+        <div class="demo-box" id="demo-classical">
+          <h3>THE CLASSICAL BUTTON</h3>
+          <p class="hint">click it. then wait while it thinks.</p>
+          <button id="btn-classical">SAY HELLO</button>
+          <p class="status" id="status-classical">&gt; idle. awaiting input.</p>
+        </div>
+
+        <div class="demo-box" id="demo-embodied">
+          <h3>THE EMBODIED BUTTON</h3>
+          <p class="hint">you don't even have to click. just get near it.</p>
+          <button id="btn-embodied">say hello</button>
+          <p class="status" id="status-embodied">resting. but paying attention.</p>
+        </div>
+
+      </div>
+
+      <p class="moral" id="moral">The classical button senses, builds a model, plans, <i>then</i> acts.
+      The embodied button is coupled to you &mdash; your hand is part of its loop.</p>
+    </section>
+  </main>
+
+  <hr>
+
+  <footer>
+    <p>built by hand with HTML, CSS, and JS. no frameworks.<br>
+    a website about whether minds are machines, made by a person, mostly.</p>
+    <!-- optional: draw the sense-think-act sandwich on paper, photograph it,
+         and drop it in here for maximum manmade energy:
+    <img src="sandwich.jpg" alt="hand-drawn diagram of the sense-think-act sandwich" width="300">
+    -->
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
