@@ -222,6 +222,61 @@ footer {
   padding-bottom: 30px;
 }
 
+/* ---------- TABS ---------- */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tab {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 8px 18px;
+  border: 2px solid #111;
+  background: #ddd;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #ffff80;
+  border-bottom: 4px solid #111;
+}
+
+/* ---------- EDITOR'S OPINION ---------- */
+.opinion {
+  max-width: 620px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  border: 2px solid #111;
+  background: #fff;
+}
+
+body.embodied .opinion {
+  background: #fffdf6;
+  border-color: #4a4234;
+  box-shadow: 3px 4px 0 rgba(74, 66, 52, 0.25);
+  transform: rotate(-0.4deg);
+}
+
+.opinion h2 { text-align: center; }
+
+.opinion-date {
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-top: -10px;
+  margin-bottom: 34px;
+}
+
+.opinion p {
+  font-size: 1.05rem;
+  line-height: 2;
+  margin-bottom: 1.8em;
+}
+
 /* ---------- ACCESSIBILITY ---------- */
 @media (prefers-reduced-motion: reduce) {
   body.embodied * { transition: none !important; }

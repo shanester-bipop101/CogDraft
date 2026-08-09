@@ -35,10 +35,10 @@ const btnClassical = document.getElementById("btn-classical");
 const statusClassical = document.getElementById("status-classical");
 
 const PIPELINE = [
-  ["> SENSING INPUT... click detected at peripheral device.", 700],
-  ["> BUILDING INTERNAL MODEL OF WORLD... (this takes a while)", 1000],
-  ["> PLANNING OPTIMAL RESPONSE... evaluating 1 option. selected.", 900],
-  ["> EXECUTING ACTION...", 500]
+  ["> SENSING...", 1200],
+  ["> BUILDING MODEL...", 1400],
+  ["> PLANNING...", 1400],
+  ["> ACTING...", 900]
 ];
 
 let classicalBusy = false;
@@ -61,11 +61,32 @@ btnClassical.addEventListener("click", () => {
   setTimeout(() => {
     const elapsed = Date.now() - start;
     statusClassical.textContent =
-      "> HELLO. response complete in " + elapsed + "ms.\n> returning to idle.";
+      "> HELLO. done in " + elapsed + "ms.";
     btnClassical.disabled = false;
     classicalBusy = false;
   }, delay);
 });
+
+
+/* ============================================
+   TABS: the two ideas / editor's opinion
+   ============================================ */
+
+const tabSite = document.getElementById("tab-btn-site");
+const tabOpinion = document.getElementById("tab-btn-opinion");
+const panelSite = document.getElementById("panel-site");
+const panelOpinion = document.getElementById("panel-opinion");
+
+function showTab(which) {
+  const opinion = which === "opinion";
+  panelSite.hidden = opinion;
+  panelOpinion.hidden = !opinion;
+  tabSite.classList.toggle("active", !opinion);
+  tabOpinion.classList.toggle("active", opinion);
+}
+
+tabSite.addEventListener("click", () => showTab("site"));
+tabOpinion.addEventListener("click", () => showTab("opinion"));
 
 
 /* ----- the embodied button -----
